@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive MCQ Quiz</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; background-color: #f9f9f9; }
+  h1 { text-align: center; color: #333; }
+  .question { margin-bottom: 20px; padding: 15px; background-color: #fff; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+  .options label { display: block; margin-bottom: 8px; padding: 5px 10px; border-radius: 5px; cursor: pointer; border: 1px solid transparent; }
+  .options input[type="radio"] { margin-right: 10px; }
+  .correct { background-color: #c8e6c9 !important; border-color: #2e7d32 !important; }
+  .wrong { background-color: #ffcdd2 !important; border-color: #c62828 !important; }
+</style>
+</head>
+<body>
+<h1>Interactive MCQ Quiz</h1>
+<div id="quiz"></div>
+<script>
+const questions = [
+  {q: 'A web server mainly uses which protocol to serve web pages?', a:['FTP','HTTP/HTTPS','SMTP','POP3'], correct:1},
+  {q: 'Which of the following is a popular open-source web server?', a:['Tomcat','FileZilla','Apache HTTP Server','Squid'], correct:2},
+  {q: 'Nginx can also be used as a:', a:['Mail client','Reverse proxy','FTP client','Database engine'], correct:1},
+  {q: 'A website needs to serve static files (HTML, CSS). Which server is most suitable?', a:['Game Server','Application Server','Web Server','Proxy Server'], correct:2},
+  {q: 'Web servers process requests from:', a:['Servers','Databases','Clients (browsers)','FTP systems'], correct:2},
+  {q: 'What is the primary function of an application server?', a:['Hosting websites only','Running business logic of applications','Storing data permanently','Managing emails'], correct:1},
+  {q: 'Which of the following is an example of an application server?', a:['Nginx','Tomcat','Squid','Postfix'], correct:1},
+  {q: 'Node.js can act as an:', a:['Operating system','Application server','Database','Network switch'], correct:1},
+  {q: 'A developer needs to execute backend logic for login authentication. Which server will be used?', a:['Application Server','Web Server','Proxy Server','Game Server'], correct:0},
+  {q: 'Application servers typically interact with:', a:['Only browsers','Only file systems','Both web servers and databases','Only proxy servers'], correct:2},
+  {q: 'A proxy server acts as a(n):', a:['Client substitute','Intermediary between client and server','Direct database connection','Encryption software'], correct:1},
+  {q: 'Which of these is used for caching and traffic filtering?', a:['Squid','Tomcat','Apache','Node.js'], correct:0},
+  {q: 'HAProxy is mainly used for:', a:['Hosting websites','Load balancing','File transfers','Sending emails'], correct:1},
+  {q: 'A company wants to cache frequently accessed web pages to improve performance. Which server should they use?', a:['FTP Server','Proxy Server','Game Server','SMTP Server'], correct:1},
+  {q: 'A proxy server can also help in:', a:['Reducing security','Anonymizing users','Creating viruses','Destroying logs'], correct:1},
+  {q: 'What does a game server host?', a:['Web applications','Multiplayer games','Email systems','Databases'], correct:1},
+  {q: 'Which of the following is an example of a game server?', a:['Minecraft Server','Apache Server','Postfix Server','Squid Server'], correct:0},
+  {q: 'Players connect online to play Counter-Strike together. Which type of server is this?', a:['Proxy Server','Game Server','Authentication Server','Web Server'], correct:1},
+  {q: 'Game servers handle:', a:['Static files only','Real-time player interactions','Email routing','Database replication'], correct:1},
+  {q: 'A game server mainly deals with:', a:['HTTP requests','Player data and game logic','File uploads','Encryption certificates'], correct:1},
+  {q: 'What is the role of an authentication server?', a:['Send emails','Verify user identities','Store static web pages','Host video games'], correct:1},
+  {q: 'Which of the following is an authentication protocol?', a:['OAuth','SMTP','FTP','HTTP'], correct:0},
+  {q: 'Active Directory is a service that:', a:['Hosts games','Manages user authentication and access','Sends newsletters','Runs Java applications'], correct:1},
+  {q: 'A banking app needs to verify customer login securely. Which server handles this?', a:['Proxy Server','Authentication Server','Game Server','Web Server'], correct:1},
+  {q: 'An authentication server commonly checks:', a:['Server performance','Usernames and passwords','File transfers','Cache size'], correct:1}
+];
+
+const quizContainer = document.getElementById('quiz');
+questions.forEach((item, index) => {
+  const div = document.createElement('div');
+  div.className = 'question';
+  div.innerHTML = `<p><b>Q${index+1}.</b> ${item.q}</p>`;
+  const optionsDiv = document.createElement('div');
+  optionsDiv.className = 'options';
+  item.a.forEach((option, i) => {
+    const label = document.createElement('label');
+    label.innerHTML = `<input type='radio' name='q${index}' value='${i}'> ${option}`;
+    label.addEventListener('click', () => {
+      if (i === item.correct) label.classList.add('correct');
+      else label.classList.add('wrong');
+      // Disable all options for this question
+      Array.from(optionsDiv.querySelectorAll('input')).forEach(inp => inp.disabled = true);
+    });
+    optionsDiv.appendChild(label);
+  });
+  div.appendChild(optionsDiv);
+  quizContainer.appendChild(div);
+});
+</script>
+</body>
+</html>

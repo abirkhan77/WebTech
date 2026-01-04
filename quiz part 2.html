@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML, Git & CSS Interactive Quiz</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; background-color: #f9f9f9; }
+  h1 { text-align: center; color: #333; }
+  .question { margin-bottom: 20px; padding: 15px; background-color: #fff; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+  .options label { display: block; margin-bottom: 8px; padding: 5px 10px; border-radius: 5px; cursor: pointer; border: 1px solid transparent; }
+  .options input[type="radio"] { margin-right: 10px; }
+  .correct { background-color: #c8e6c9 !important; border-color: #2e7d32 !important; }
+  .wrong { background-color: #ffcdd2 !important; border-color: #c62828 !important; }
+</style>
+</head>
+<body>
+<h1>HTML, Git & CSS Interactive Quiz</h1>
+<div id="quiz"></div>
+<script>
+const questions = [
+  // HTML Basics
+  {q: 'What does HTML stand for?', a:['HyperText Markup Language','HighText Machine Language','HyperText Markdown Language','HyperTool Markup Language'], correct:0},
+  {q: 'HTML is used to:', a:['Style web pages','Add functionality to web pages','Structure web content','Manage databases'], correct:2},
+  {q: 'Every HTML document starts with:', a:['<start>','<!DOCTYPE html>','<htmlstart>','<DOCTYPE>'], correct:1},
+  {q: 'A developer writes <p>Hello!</p> — what does <p> represent?', a:['A heading tag','A paragraph tag','A bold text tag','A list item tag'], correct:1},
+  {q: 'Which tag contains the main visible content of a webpage?', a:['<head>','<body>','<title>','<meta>'], correct:1},
+  {q: 'Which tag is used to define a section of navigation links?', a:['<nav>','<header>','<footer>','<section>'], correct:0},
+  {q: 'The <article> tag is best used for:', a:['Reusable navigation menus','Independent, self-contained content','Images and captions','Page headers only'], correct:1},
+  {q: 'A webpage has a logo and navigation at the top. Which tag should wrap them?', a:['<head>','<header>','<footer>','<aside>'], correct:1},
+  {q: 'The <footer> tag is used for:', a:['Navigation bar','Contact info, copyright, or closing notes','Headline text','Article intro'], correct:1},
+  {q: 'Which semantic tag defines a related group of content, such as a topic block?', a:['<section>','<nav>','<head>','<meta>'], correct:0},
+  {q: 'Attributes in HTML are used to:', a:['Add logic to the page','Add extra information to elements','Make the page responsive','Debug the browser'], correct:1},
+  {q: 'The href attribute is used with which tag?', a:['<div>','<a>','<p>','<ul>'], correct:1},
+  {q: '<img src="logo.png" alt="Website Logo"> — what does alt represent?', a:['Alternative image path','Alternate image format','Alternative text if image fails to load','Text color'], correct:2},
+  {q: 'The id attribute is used to:', a:['Assign a unique identifier to an element','Style multiple elements','Create internal links only','Insert JavaScript code'], correct:0},
+  {q: 'The class attribute allows:', a:['Applying the same style to multiple elements','Adding server-side validation','Creating table headers','Controlling animations'], correct:0},
+  {q: 'The <form> tag is used to:', a:['Display images','Collect user input','Create animations','Add external scripts'], correct:1},
+  {q: 'A developer wants a text input for “Name.” Which tag should be used?', a:['<button>','<input type="text">','<textarea>','<form>'], correct:1},
+  {q: 'The action attribute in a form defines:', a:['The type of input','Where the form data is sent','Validation rules','Button style'], correct:1},
+  {q: 'The <th> tag represents:', a:['Table heading','Table hyperlink','Table hidden cell','Table hover effect'], correct:0},
+  {q: 'A table has rows and columns — which tag defines each row?', a:['<tr>','<td>','<th>','<tb>'], correct:0},
+  {q: 'The <fieldset> tag is used to:', a:['Draw borders around form controls','Add metadata','Create page layouts','Highlight table data'], correct:0},
+  {q: 'The <legend> tag provides:', a:['A caption for a <fieldset>','A link to another form','A description of inputs','An image title'], correct:0},
+
+  // Git & GitHub
+  {q: 'Git is primarily used for:', a:['Image editing','Version control','Database management','File compression'], correct:1},
+  {q: 'Which command initializes a new Git repository?', a:['git start','git init','git begin','git repo'], correct:1},
+  {q: 'To check the current status of your Git repository, use:', a:['git view','git log','git status','git show'], correct:2},
+  {q: 'A developer adds files to the staging area. Which command was used?', a:['git commit','git add','git merge','git fetch'], correct:1},
+  {q: 'The command git commit -m "message" does what?', a:['Deletes files','Saves changes with a message','Uploads to GitHub','Creates a new branch'], correct:1},
+  {q: 'To upload local commits to a GitHub repository, use:', a:['git send','git push','git pull','git sync'], correct:1},
+  {q: 'A teammate updates the remote repo. To get those changes locally, run:', a:['git upload','git fetch','git pull','git copy'], correct:2},
+
+  // CSS Basics
+  {q: 'CSS stands for:', a:['Creative Style Sheet','Cascading Style Sheets','Computer Style Syntax','Colorful Styling System'], correct:1},
+  {q: 'CSS is used to:', a:['Add logic','Style and layout web pages','Add database functionality','Control HTML structure'], correct:1},
+  {q: 'The background of a page needs to be blue. Which property is used?', a:['color','background-color','bg','layout-color'], correct:1},
+  {q: 'Inline CSS is applied using:', a:['A <link> tag','The style attribute inside an element','A .css file','A <style> block'], correct:1},
+  {q: 'Internal CSS is written inside:', a:['The <head> section using <style>','A separate file','The <footer>','Inline text'], correct:0},
+  {q: 'To share one stylesheet across multiple pages, which CSS type should be used?', a:['Inline','Internal','External','None'], correct:2},
+  {q: 'Which of the following is an absolute CSS unit?', a:['px','%','em','rem'], correct:0},
+  {q: 'Which of the following is a relative unit?', a:['cm','px','em','in'], correct:2},
+  {q: 'The universal selector is represented by:', a:['*','#','.',';'], correct:0},
+  {q: 'An ID selector in CSS starts with:', a:['.','#','@','/'], correct:1},
+  {q: 'A class selector in CSS starts with:', a:['.','#','%','@'], correct:0},
+  {q: 'You want to style all <p> elements blue. Which selector should you use?', a:['#p { color: blue; }','.p { color: blue; }','p { color: blue; }','*p { color: blue; }'], correct:2},
+  {q: 'The color property changes:', a:['Background color','Text color','Font type','Border color only'], correct:1},
+  {q: 'The font-size property controls:', a:['Text height','Text width','Font size','Font color'], correct:2},
+  {q: 'The border property defines:', a:['Space outside the box','Line around an element','Font color','Padding inside'], correct:1},
+  {q: 'Which of these is not part of the box model?', a:['Margin','Padding','Border','Alignment'], correct:3},
+  {q: 'Padding adds space:', a:['Inside the border, around the content','Outside the element','Between two elements','At the edge of the window'], correct:0},
+  {q: 'The content of a box is too close to the border. What should you increase?', a:['Margin','Padding','Border','Width'], correct:1},
+  {q: 'The display: none; property:', a:['Hides an element completely','Makes it transparent','Shows only the border','Minimizes the font size'], correct:0},
+  {q: 'The position: absolute; property means the element is positioned:', a:['Normally','Relative to the nearest positioned ancestor','Fixed to the viewport','Hidden behind others'], correct:1},
+  {q: 'The z-index property controls:', a:['Font order','Stacking order of elements','Outline thickness','Text depth'], correct:1},
+  {q: 'The overflow: hidden; property:', a:['Displays scrollbars','Hides overflowing content','Expands container size','Changes element position'], correct:1},
+  {q: 'You want two <div> elements to appear next to each other horizontally. Which display property helps?', a:['block','inline-block','none','absolute'], correct:1}
+];
+
+const quizContainer = document.getElementById('quiz');
+questions.forEach((item, index) => {
+  const div = document.createElement('div');
+  div.className = 'question';
+  div.innerHTML = `<p><b>Q${index+1}.</b> ${item.q}</p>`;
+  const optionsDiv = document.createElement('div');
+  optionsDiv.className = 'options';
+  item.a.forEach((option, i) => {
+    const label = document.createElement('label');
+    label.innerHTML = `<input type='radio' name='q${index}' value='${i}'> ${option}`;
+    label.addEventListener('click', () => {
+      if (i === item.correct) label.classList.add('correct');
+      else label.classList.add('wrong');
+      Array.from(optionsDiv.querySelectorAll('input')).forEach(inp => inp.disabled = true);
+    });
+    optionsDiv.appendChild(label);
+  });
+  div.appendChild(optionsDiv);
+  quizContainer.appendChild(div);
+});
+</script>
+</body>
+</html>
